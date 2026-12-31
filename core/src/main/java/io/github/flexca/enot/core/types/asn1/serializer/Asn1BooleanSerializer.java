@@ -38,6 +38,9 @@ public class Asn1BooleanSerializer extends SimpleElementSerializer {
 
         if (CommonEnotValueType.BOOLEAN.equals(serializedBody.get(0).getValueType())) {
             if(serializedBody.get(0).getData() instanceof Boolean booleanBody) {
+                if (element.isOptional() && !booleanBody) {
+                    return Collections.emptyList();
+                }
                 return Collections.singletonList(ElementSerializationResult.of(Asn1EnotValueType.ASN1_ELEMENT,
                         booleanBody ? ASN1Boolean.TRUE : ASN1Boolean.FALSE));
             }
