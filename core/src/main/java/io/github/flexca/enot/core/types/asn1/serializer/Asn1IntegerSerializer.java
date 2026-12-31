@@ -40,13 +40,13 @@ public class Asn1IntegerSerializer extends SimpleElementSerializer {
         if (CommonEnotValueType.INTEGER.equals(serializedBody.get(0).getValueType())) {
             if(serializedBody.get(0).getData() instanceof Integer integerBody) {
                 return Collections.singletonList(ElementSerializationResult.of(Asn1EnotValueType.ASN1_ELEMENT,
-                        ASN1Integer.getInstance(integerBody)));
+                        ASN1Integer.valueOf(integerBody)));
             } else if(serializedBody.get(0).getData() instanceof Long longBody) {
                 return Collections.singletonList(ElementSerializationResult.of(Asn1EnotValueType.ASN1_ELEMENT,
-                        ASN1Integer.getInstance(longBody)));
+                        ASN1Integer.valueOf(longBody)));
             } else if(serializedBody.get(0).getData() instanceof BigInteger bigIntegerBody) {
                 return Collections.singletonList(ElementSerializationResult.of(Asn1EnotValueType.ASN1_ELEMENT,
-                        ASN1Integer.getInstance(bigIntegerBody)));
+                        new ASN1Integer(bigIntegerBody)));
             }
         }
 

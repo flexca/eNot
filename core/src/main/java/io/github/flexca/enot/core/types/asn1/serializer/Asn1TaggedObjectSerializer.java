@@ -55,11 +55,11 @@ public class Asn1TaggedObjectSerializer extends SimpleElementSerializer {
 
         boolean explicitValue = explicit.isPresent();
         int taggedValue = explicit.isPresent() ? explicit.get() : implicit.get();
-        if(taggedValue <= 0) {
+        if(taggedValue < 0) {
             throw new EnotSerializationException(EnotSerializer.COMMON_ERROR_MESSAGE,
                     EnotJsonError.of(jsonPath, "for ASN.1 element " + Asn1Tag.TAGGED_OBJECT.getName()
                             + " value of  " + Asn1Attribute.IMPLICIT.getName() + " or " + Asn1Attribute.EXPLICIT.getName()
-                            + " must be positive integer greater than zero"));
+                            + " must be not negative integer"));
         }
 
         if (Asn1EnotValueType.ASN1_ELEMENT.equals(serializedBody.get(0).getValueType())) {
